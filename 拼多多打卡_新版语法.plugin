@@ -1,0 +1,16 @@
+#!name = 拼多多打卡（自动获取 CK）- 新版语法
+#!desc = 拼多多 / 多多买菜自动捕获登录凭证（CK）并每日定时打卡。由 QX 脚本转换而来，使用 Loon 3.5.1(983)+ 新版 Script 语法。使用前请开启 MITM 并安装信任证书；首次需打开拼多多 App 的百亿补贴会员打卡页一次以捕获 CK。
+#!author = TG@ZenMoFiShi
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-19
+#!tag = 拼多多,打卡,签到
+
+[Script]
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0") with tag="拼多多CK捕获-主站", timeout=10
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0") with tag="拼多多CK捕获-API", timeout=10
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0") with tag="拼多多CK捕获-多多买菜", timeout=10
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pdddk.js?v=1.0.0") with tag="拼多多自动打卡", timeout=300
+
+[Mitm]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
