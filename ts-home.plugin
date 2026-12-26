@@ -17,7 +17,7 @@ IP-CIDR,100.64.0.0/10,Tailscale-Home,no-resolve
 IP-CIDR,fd7a:115c:a1e0::/48,Tailscale-Home,no-resolve
 
 # MagicDNS 域名，改成你自己的 ts.net 后缀
-DOMAIN-SUFFIX,xxx.ts.net,Tailscale-Home
+DOMAIN-SUFFIX,ts.net,Tailscale-Home
 
 # 家里内网段，改成你实际的，示例是 192.168.1.0/24
 IP-CIDR,192.168.1.0/24,Tailscale-Home,no-resolve
