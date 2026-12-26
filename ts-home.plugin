@@ -1,26 +1,25 @@
-#!name = Tailscale-Home
-#!desc = Tailscale 回家，访问 Tailnet + 家里内网
+#!name = Tailscale-Home-Auto
+#!desc = 在家WiFi内网直连，外出自动走Tailscale回家
 #!loon_version = 3.5.4(1016)
 
 [Proxy]
-Tailscale-Home = tailscale,hostname=loon-iphone
-
-# 如果你想用 auth-key 免扫码登录，替换上面这一行：
-# Tailscale-Home = tailscale,auth-key="tskey-auth-xxx",hostname=loon-iphone
+Tailscale-Home = tailscale,hostname=loon-iphone,accept-routes=true,accept-dns=true,magic-dns=true
+# 免扫码版本替换上一行，填入你的key
+# Tailscale-Home = tailscale,hostname=loon-iphone,accept-routes=true,accept-dns=true,magic-dns=true
 
 [Proxy Group]
-HomeSelect = select,Tailscale-Home,DIRECT
+HomeRoute = select,Tailscale-Home,DIRECT
 
 [Rule]
-# Tailscale 本身网段
+# ========== 在家WiFi优先直连内网（修改SSID、内网段为你自己的） ==========
+SSID,1701,IP-CIDR,192.168.1.0/24,DIRECT
+SSID,1701,IP-CIDR,fd7a:115c:a1e0::/48,DIRECT
+
+# ========== 外出时 tailnet、MagicDNS、内网走Tailscale ==========
 IP-CIDR,100.64.0.0/10,Tailscale-Home,no-resolve
 IP-CIDR,fd7a:115c:a1e0::/48,Tailscale-Home,no-resolve
-
-# MagicDNS 域名，改成你自己的 ts.net 后缀
 DOMAIN-SUFFIX,ts.net,Tailscale-Home
-
-# 家里内网段，改成你实际的，示例是 192.168.1.0/24
 IP-CIDR,192.168.1.0/24,Tailscale-Home,no-resolve
 
-# 其余流量走原有策略，不要被这条覆盖
-FINAL,your-default-policy
+# 最后一条改成你配置原本的默认策略，比如 FINAL,Proxy
+FINAL,Proxy
